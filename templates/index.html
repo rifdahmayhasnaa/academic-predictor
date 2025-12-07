@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Prediksi Performa Akademik</title>
+
+    <!-- Load CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Load JS -->
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="card header-card">
+        <h1>🎓 Sistem Prediksi Performa Akademik</h1>
+        <p class="subtitle">Random Forest Regression - Trained with 999 Real Student Data</p>
+
+        <div class="header-info">
+            <strong>Kelompok:</strong> Ega Nur Fawwaz, Rifdah Mayhasna Nur Alayya<br>
+            <strong>Mata Kuliah:</strong> Sistem Cerdas | <strong>Prodi:</strong> Teknik Komputer
+        </div>
+    </div>
+
+    <!-- STATUS MODEL -->
+    <div class="card">
+        <h2>🤖 Status Model</h2>
+        <p id="modelStatus">Memuat informasi model...</p>
+    </div>
+
+    <!-- FORM INPUT -->
+    <div class="card">
+        <h2>🧾 Input Data Mahasiswa</h2>
+        <div class="input-group">
+            
+            <div class="input-field">
+                <label>Jam Belajar per Hari (0 - 12 jam) <span class="range-info">8</span></label>
+                <input id="study_hours" type="number" value="8" min="0" max="12">
+                <small>Rata-rata jam belajar efektif per hari</small>
+            </div>
+
+            <div class="input-field">
+                <label>Jam Tidur per Hari (4 - 10 jam) <span class="range-info">7</span></label>
+                <input id="sleep_hours" type="number" value="7" min="4" max="10">
+                <small>Rata-rata jam tidur per hari</small>
+            </div>
+
+            <div class="input-field">
+                <label>Persentase Kehadiran (50 - 100%)</label>
+                <input id="attendance" type="number" value="85" min="50" max="100">
+                <small>Persentase kehadiran kuliah</small>
+            </div>
+
+            <div class="input-field">
+                <label>Skor Ujian Sebelumnya (0 - 100)</label>
+                <input id="prev_score" type="number" value="70" min="0" max="100">
+                <small>Skor ujian semester sebelumnya (skala 0-100)</small>
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="predictScore()">Prediksi Skor Ujian</button>
+    </div>
+
+    <!-- HASIL PREDIKSI -->
+    <div class="card hidden" id="resultCard">
+        <h2>📊 Hasil Prediksi</h2>
+        <div id="predictionOutput"></div>
+    </div>
+
+    <!-- PERFORMA MODEL -->
+    <div class="card">
+        <h2>📈 Performa Model</h2>
+        <div id="modelPerformance">Memuat performa model...</div>
+    </div>
+
+    <!-- FEATURE IMPORTANCE -->
+    <div class="card">
+        <h2>📌 Tingkat Kepentingan Fitur</h2>
+        <div id="featureImportance">Memuat data...</div>
+    </div>
+
+</div>
+
+</body>
+</html>
